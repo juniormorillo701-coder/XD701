@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const S = 1024;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(S, S);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 300);
+camera.position.set(0, 0.2, 15); camera.lookAt(0, 0.4, 0);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+// sky gradient
+const sky = new THREE.Mesh(new THREE.PlaneGeometry(120,120), new THREE.ShaderMaterial({ depthWrite:false,
+  vertexShader:`varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 vUv; void main(){
+    float y = vUv.y;
+    vec3 top = vec3(0.10,0.36,0.85), mid = vec3(0.33,0.62,0.97), low = vec3(0.78,0.90,1.0);
+    vec3 c = mix(low, mid, smoothstep(0.38,0.52,y)); c = mix(c, top, smoothstep(0.52,0.68,y));
+    // sun glow upper-right
+    vec2 s = vUv - vec2(0.42,0.62); c += vec3(1.0,0.93,0.75)*exp(-dot(s,s)*900.)*0.6;
+    gl_FragColor = vec4(c,1.);}`}));
+sky.position.z = -60; scene.add(sky);
+
+// background planet with ring, high in the sky
+const planet = new THREE.Mesh(new THREE.SphereGeometry(9.0, 128, 128), new THREE.ShaderMaterial({
+  vertexShader:`varying vec3 vN; varying vec3 vP; void main(){ vN=normalize(normalMatrix*normal); vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec3 vN; varying vec3 vP;
+  void main(){ vec3 p=normalize(vP);
+    float bands = sin(p.y*11. + sin(p.x*4.+p.z*2.)*1.1)*0.5+0.5;
+    float fine = sin(p.y*37. + sin(p.x*7.)*0.8)*0.5+0.5;
+    vec3 base = mix(vec3(0.36,0.40,0.86), vec3(1.0,0.62,0.52), smoothstep(0.35,0.75,bands));
+    base = mix(base, vec3(0.98,0.86,0.74), fine*0.18);
+    float l = clamp(dot(vN, normalize(vec3(-0.45,0.55,0.7))),0.,1.);
+    vec3 c = base*(0.30+0.85*l);
+    float fr = pow(1.-abs(vN.z),3.); c += vec3(0.55,0.75,1.0)*fr*0.35;
+    gl_FragColor = vec4(c, 1.0);}`}));
+planet.position.set(1.5, 3.2, -32); scene.add(planet);
+const pring = new THREE.Mesh(new THREE.RingGeometry(12.0, 14.5, 160), new THREE.MeshBasicMaterial({ color: 0xffe2c4, transparent:true, opacity:0.5, depthWrite:false, side:THREE.DoubleSide }));
+pring.position.copy(planet.position); pring.rotation.set(1.3, 0.15, -0.28); scene.add(pring);
+
+// stylized clouds: clusters of spheres, soft shaded
+const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0, emissive: 0x9fb8e8, emissiveIntensity: 0.25 });
+function cloud(x,y,z,scale,seed){
+  let r = seed; const rnd=()=> (r = (r*9301+49297)%233280)/233280;
+  const parts=[];
+  const n = 9;
+  for(let i=0;i<n;i++){
+    const t = i/(n-1)-0.5;
+    const rad = (0.9 + rnd()*0.7) * (1.0 - Math.abs(t)*0.9);
+    const g = new THREE.SphereGeometry(rad, 48, 32);
+    g.translate(t*4.2 + (rnd()-0.5)*0.4, rad*0.55 + (rnd()-0.5)*0.2, (rnd()-0.5)*1.2);
+    parts.push(g);
+  }
+  const base = new THREE.CylinderGeometry(2.0, 2.0, 0.01, 8); // dummy keep flat base look
+  const m = new THREE.Mesh(mergeGeometries(parts), cloudMat);
+  m.scale.setScalar(scale); m.position.set(x,y,z); m.castShadow = true; m.receiveShadow = true;
+  scene.add(m); return m;
+}
+cloud(-5.6,-4.6,-1, 1.05, 3);
+cloud( 5.6,-4.8,-1, 1.1, 7);
+cloud( 0.2,-5.9, 1.0, 1.25, 11);
+cloud(-8.5,-1.8,-12, 1.0, 19);
+cloud( 8.8,-1.2,-14, 1.1, 23);
+
+// lights
+const sun = new THREE.DirectionalLight(0xfff4e0, 3.2); sun.position.set(6, 9, 8); sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10}); scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xbfdcff, 0x6c86b8, 1.3));
+
+// T monogram: glossy white with gold bevel edge
+const font = new FontLoader().parse(await (await fetch('./node_modules/three/examples/fonts/helvetiker_bold.typeface.json')).json());
+const geo = new TextGeometry('T', { font, size: 3.4, depth: 1.0, curveSegments: 24, bevelEnabled: true, bevelThickness: 0.22, bevelSize: 0.14, bevelSegments: 12 });
+geo.computeBoundingBox(); geo.center();
+const face = new THREE.MeshPhysicalMaterial({ color: 0xf4f6fb, metalness: 0.0, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.04, sheen: 0.4, sheenColor: 0xbcd4ff });
+const side = new THREE.MeshPhysicalMaterial({ color: 0xf6c453, metalness: 1.0, roughness: 0.22 });
+const T = new THREE.Mesh(geo, [face, side]);
+T.position.set(0, 0.5, 2); T.rotation.set(0.06, -0.42, 0); T.castShadow = true; scene.add(T);
+
+renderer.render(scene, camera);
+window.__done = true;
+</script></body></html>
