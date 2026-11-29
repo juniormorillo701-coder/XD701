@@ -1,6 +1,6 @@
 # ¿Qué pasaría si las nubes fueran sólidas?
 Canal: Tridimundo · Formato: "¿Qué pasaría si…?" animado 3D · Voz en off · Español latino
-Duración estimada: ~5 min (≈760 palabras a 150 ppm)
+Duración estimada: ~3:30 de narración (515 palabras a 150 ppm). Con pausas para las animaciones queda entre 4 y 5 min; los tiempos de cada beat ya cuentan esas pausas.
 
 > **Regla del mundo (díla una vez y respétala):** a partir de hoy, toda nube que existe o que se forme se vuelve sólida en el acto. Mismo tamaño, mismo peso, mismo lugar. Solo que ya no es vapor: es un bloque.
 
