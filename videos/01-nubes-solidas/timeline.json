@@ -1,0 +1,251 @@
+{
+ "total": 231.725,
+ "beats": [
+  {
+   "scene": "gancho",
+   "start": 0.0,
+   "end": 15.404,
+   "captions": [
+    {
+     "text": "Una nube normal pesa unas quinientas toneladas...",
+     "start": 1.2,
+     "end": 4.277
+    },
+    {
+     "text": "y ahora mismo está flotando encima de ti.",
+     "start": 4.727,
+     "end": 7.455
+    },
+    {
+     "text": "Si se volviera sólida, ¿se te cae encima?",
+     "start": 7.905,
+     "end": 11.295
+    },
+    {
+     "text": "Casi. Pero eso no es lo que te mata.",
+     "start": 11.745,
+     "end": 14.754
+    }
+   ]
+  },
+  {
+   "scene": "giro",
+   "start": 15.404,
+   "end": 28.018,
+   "captions": [
+    {
+     "text": "Vamos a hacerlo de verdad: hoy, todas las nubes del planeta se vuelven sólidas.",
+     "start": 16.054,
+     "end": 21.708
+    },
+    {
+     "text": "Y vamos a ver qué se rompe primero.",
+     "start": 22.158,
+     "end": 24.538
+    },
+    {
+     "text": "Spoiler: no son los aviones.",
+     "start": 24.988,
+     "end": 27.368
+    }
+   ]
+  },
+  {
+   "scene": "caen",
+   "start": 28.018,
+   "end": 71.498,
+   "captions": [
+    {
+     "text": "Lo primero que piensas es: quinientas toneladas... ¡se viene abajo!",
+     "start": 28.668,
+     "end": 32.708
+    },
+    {
+     "text": "Pero una nube es casi puro aire.",
+     "start": 33.158,
+     "end": 36.212
+    },
+    {
+     "text": "Por cada metro cúbico, hay más o menos medio gramo de agua.",
+     "start": 36.662,
+     "end": 41.306
+    },
+    {
+     "text": "Si la vuelves sólida, no tienes una roca. Tienes una esponja gigante, del tamaño de un barrio, y apenas un poco más pesada que el aire que la rodea.",
+     "start": 41.756,
+     "end": 53.971
+    },
+    {
+     "text": "Así que no cae como una piedra. Baja despacito, como un globo desinflándose... y el viento la arrastra.",
+     "start": 54.421,
+     "end": 62.457
+    },
+    {
+     "text": "Y una esponja del tamaño de un barrio, empujada por el viento, es básicamente un barco sin capitán.",
+     "start": 62.907,
+     "end": 70.848
+    }
+   ]
+  },
+  {
+   "scene": "trafico",
+   "start": 71.498,
+   "end": 102.837,
+   "captions": [
+    {
+     "text": "Las nubes más bajas empiezan a rozar edificios, antenas y montañas.",
+     "start": 72.148,
+     "end": 77.5
+    },
+    {
+     "text": "Algunas se quedan trabadas en los cerros para siempre, como gorros.",
+     "start": 77.95,
+     "end": 82.408
+    },
+    {
+     "text": "Los aeropuertos cierran: un avión puede atravesar una nube de vapor... pero no una pared.",
+     "start": 82.858,
+     "end": 88.129
+    },
+    {
+     "text": "Y aquí viene lo curioso: los aviones de pasajeros vuelan normalmente por encima de la mayoría de las nubes.",
+     "start": 88.579,
+     "end": 95.406
+    },
+    {
+     "text": "Así que la aviación sobrevive... a medias. El problema no está arriba. Está abajo.",
+     "start": 95.856,
+     "end": 102.187
+    }
+   ]
+  },
+  {
+   "scene": "lluvia",
+   "start": 102.837,
+   "end": 142.686,
+   "captions": [
+    {
+     "text": "La lluvia nace cuando las gotitas de una nube chocan, se juntan, y se vuelven tan pesadas que caen.",
+     "start": 103.487,
+     "end": 110.499
+    },
+    {
+     "text": "Pero si la nube es sólida, las gotitas ya no se mueven. No se juntan.",
+     "start": 110.949,
+     "end": 116.651
+    },
+    {
+     "text": "No llueve. Nunca más.",
+     "start": 117.101,
+     "end": 119.321
+    },
+    {
+     "text": "Los ríos dependen de la lluvia. Los cultivos también. Y el agua que tomas, al final, también viene de ahí.",
+     "start": 119.771,
+     "end": 128.063
+    },
+    {
+     "text": "El mar sigue evaporándose, el vapor sube... y en cuanto forma una nube, se vuelve sólida y se queda allá arriba.",
+     "start": 128.513,
+     "end": 137.233
+    },
+    {
+     "text": "El agua dulce del planeta empieza a quedar atrapada en el cielo.",
+     "start": 137.683,
+     "end": 142.036
+    }
+   ]
+  },
+  {
+   "scene": "techo",
+   "start": 142.686,
+   "end": 188.872,
+   "captions": [
+    {
+     "text": "Y aquí está lo que te prometí al principio. Lo que de verdad te mata.",
+     "start": 143.336,
+     "end": 148.423
+    },
+    {
+     "text": "Hoy, en cualquier momento, las nubes cubren cerca de dos tercios del planeta.",
+     "start": 148.873,
+     "end": 154.098
+    },
+    {
+     "text": "Pero las nubes normales se van: llueven, se deshacen, dejan pasar el sol.",
+     "start": 154.548,
+     "end": 159.853
+    },
+    {
+     "text": "Las sólidas no se van. Y cada día se forman nuevas encima.",
+     "start": 160.303,
+     "end": 165.251
+    },
+    {
+     "text": "Nube sobre nube sobre nube... hasta que el cielo se cierra como un techo.",
+     "start": 165.701,
+     "end": 169.683
+    },
+    {
+     "text": "Sin sol, las plantas no hacen fotosíntesis. Sin plantas, se cae la comida de todo lo demás.",
+     "start": 170.133,
+     "end": 177.275
+    },
+    {
+     "text": "El planeta no se acaba con un choque. Se acaba apagándose, poco a poco, debajo de un techo blanco que nosotros mismos vimos crecer.",
+     "start": 177.725,
+     "end": 188.222
+    }
+   ]
+  },
+  {
+   "scene": "bueno",
+   "start": 188.872,
+   "end": 213.327,
+   "captions": [
+    {
+     "text": "Ahora, para ser justos: el primer día sería increíble.",
+     "start": 189.522,
+     "end": 194.294
+    },
+    {
+     "text": "Podrías subir a una nube baja desde una montaña, y caminar encima.",
+     "start": 194.744,
+     "end": 200.119
+    },
+    {
+     "text": "Alguien vendería terrenos en el cielo. Habría casas sobre las nubes antes del fin de semana.",
+     "start": 200.569,
+     "end": 207.003
+    },
+    {
+     "text": "Pero cada casa en el cielo... es un pedazo de sombra sobre alguien que vive abajo.",
+     "start": 207.453,
+     "end": 212.677
+    }
+   ]
+  },
+  {
+   "scene": "cierre",
+   "start": 213.327,
+   "end": 231.725,
+   "captions": [
+    {
+     "text": "Así que la próxima vez que te moleste un día nublado, piénsalo:",
+     "start": 213.977,
+     "end": 218.912
+    },
+    {
+     "text": "esas nubes se están yendo. Y eso es lo que nos mantiene vivos.",
+     "start": 219.362,
+     "end": 224.019
+    },
+    {
+     "text": "Dime en los comentarios qué convertimos en sólido la próxima vez.",
+     "start": 224.469,
+     "end": 228.625
+    }
+   ]
+  }
+ ]
+}
