@@ -11,3 +11,9 @@ Todo el video se genera con código:
 | `renderseg.js` | Renderiza un rango de cuadros con Chromium sin interfaz y lo codifica con ffmpeg |
 
 Video final: 1280×720, 24 fps, 3:52, voz + música que baja de volumen cuando habla la narradora.
+
+## Versión Short (vertical)
+- `short/narracion.json`: guion corto, de 46 segundos.
+- `short/timeline_short.json`: tiempos del Short.
+- `short/renderseg_v.js`: renderiza en vertical 1080×1920 a 30 fps.
+- Las escenas son las mismas (`video.html?w=720&h=1280&pr=1.5&tl=timeline_short.json`). No lleva subtítulos.

@@ -1,0 +1,9 @@
+[
+ {"scene":"gancho","lines":["Una nube normal pesa unas quinientas toneladas.","¿Qué pasaría si se volviera sólida?"]},
+ {"scene":"giro","lines":["Hoy, todas las nubes del planeta se vuelven de piedra."]},
+ {"scene":"caen","lines":["No se caen: una nube es casi puro aire.","Baja despacito... y el viento la arrastra, como un barco sin capitán."]},
+ {"scene":"trafico","lines":["Choca con los edificios... y se queda atorada en las montañas."]},
+ {"scene":"lluvia","lines":["Pero lo peor: las gotitas ya no se juntan.","No llueve. Nunca más."]},
+ {"scene":"techo","lines":["Y cada día se forman nubes nuevas encima...","hasta que el cielo se cierra como un techo, y el planeta se apaga."]},
+ {"scene":"cierre","lines":["¿Qué convertimos en sólido la próxima vez?"]}
+]
