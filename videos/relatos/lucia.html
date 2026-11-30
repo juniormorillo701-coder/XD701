@@ -1,0 +1,201 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}@font-face{font-family:Nunito;src:url(/relatos/fonts/Nunito_900Black.ttf);font-weight:900}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import { THREE, init, mat, basic, box, cyl, sph, cap, mesh, canvasTex, makeChar, sit, stand, blink, eyesClosed, sadBrows, smile, breathe, glow, stars, loadTimeline, woodTex, stripeTex, look, v3, ease, easeIO, ramp, clamp, lerp, rng } from './toon.js';
+
+const tl = await loadTimeline('./lucia/timeline.json');
+const { scene, camera, render, post, skyMat } = init({ sky: [[0.55, 0.6, 0.68], [0.75, 0.78, 0.82]] });
+const WD = (txt, n = 0) => tl.words.filter(w => w.w.toLowerCase().replace(/[^a-záéíóúñ]/g, '').startsWith(txt))[n];
+
+// ---------- crayon drawings ----------
+function crayon(x, r, pts, col, wdt = 7) { x.strokeStyle = col; x.lineWidth = wdt; x.lineCap = 'round'; x.lineJoin = 'round'; for (let k = 0; k < 2; k++) { x.globalAlpha = k ? 0.55 : 0.9; x.beginPath(); pts.forEach(([a, b], i) => { const jx = (r() - .5) * 3, jy = (r() - .5) * 3; i ? x.lineTo(a + jx, b + jy) : x.moveTo(a + jx, b + jy); }); x.stroke(); } x.globalAlpha = 1; }
+function circ(x, r, cx, cy, rad, col, w = 7) { const p = []; for (let i = 0; i <= 24; i++) { const a = i / 24 * Math.PI * 2 + 0.3; p.push([cx + Math.cos(a) * rad * (1 + (r() - .5) * .08), cy + Math.sin(a) * rad]); } crayon(x, r, p, col, w); }
+function person(x, r, cx, base, s, kind, label) {
+  const hr = 26 * s, body = 95 * s, hy = base - body - 70 * s - hr;
+  const skin = '#d9905f';
+  circ(x, r, cx, hy, hr, skin, 6 * Math.max(s, .5));
+  x.fillStyle = '#222'; x.beginPath(); x.arc(cx - hr * .35, hy - hr * .1, 3.2 * s + 1, 0, 7); x.arc(cx + hr * .35, hy - hr * .1, 3.2 * s + 1, 0, 7); x.fill();
+  crayon(x, r, [[cx - hr * .35, hy + hr * .35], [cx, hy + hr * .5], [cx + hr * .35, hy + hr * .35]], '#c0394a', 4 * Math.max(s, .5));
+  const w = 7 * Math.max(s, .45);
+  if (kind === 'mom') { crayon(x, r, [[cx - hr * 1.1, hy + hr * 1.6], [cx - hr * 1.05, hy - hr * .6], [cx, hy - hr * 1.15], [cx + hr * 1.05, hy - hr * .6], [cx + hr * 1.1, hy + hr * 1.6]], '#7a4a24', w);
+    x.fillStyle = 'rgba(232,90,140,.75)'; x.beginPath(); x.moveTo(cx, hy + hr); x.lineTo(cx - 48 * s, base - 70 * s); x.lineTo(cx + 48 * s, base - 70 * s); x.fill(); }
+  if (kind === 'girl') { crayon(x, r, [[cx - hr, hy - hr * .2], [cx, hy - hr * 1.1], [cx + hr, hy - hr * .2]], '#3b2618', w); circ(x, r, cx - hr * 1.25, hy, hr * .35, '#3b2618', w); circ(x, r, cx + hr * 1.25, hy, hr * .35, '#3b2618', w);
+    x.fillStyle = 'rgba(240,190,60,.85)'; x.beginPath(); x.moveTo(cx, hy + hr); x.lineTo(cx - 40 * s, base - 70 * s); x.lineTo(cx + 40 * s, base - 70 * s); x.fill(); }
+  if (kind === 'dad') { crayon(x, r, [[cx - hr, hy - hr * .3], [cx - hr * .4, hy - hr * 1.15], [cx + hr * .5, hy - hr * 1.1], [cx + hr, hy - hr * .3]], '#2a2018', w);
+    x.fillStyle = 'rgba(60,110,210,.8)'; x.fillRect(cx - 26 * s, hy + hr, 52 * s, body * .75); }
+  crayon(x, r, [[cx, hy + hr], [cx, base - 70 * s]], kind === 'dad' ? '#3c6ed2' : '#333', w);
+  crayon(x, r, [[cx - 30 * s, base], [cx, base - 70 * s], [cx + 30 * s, base]], '#333', w);
+  crayon(x, r, [[cx - 50 * s, hy + hr + 45 * s], [cx, hy + hr + 25 * s], [cx + 50 * s, hy + hr + 45 * s]], '#333', w);
+  if (label) { x.fillStyle = '#3a52a8'; x.font = `900 ${Math.max(10, 26 * s)}px Nunito`; x.textAlign = 'center'; x.fillText(label, cx + (r() - .5) * 6, hy - hr - 14 * s); }
+}
+function phoneDraw(x, r, cx, cy, s) {
+  x.fillStyle = 'rgba(40,40,50,.9)'; x.fillRect(cx - 22 * s, cy - 40 * s, 44 * s, 80 * s); x.fillStyle = '#9fd0f0'; x.fillRect(cx - 17 * s, cy - 32 * s, 34 * s, 56 * s);
+  crayon(x, r, [[cx - 22 * s, cy - 40 * s], [cx + 22 * s, cy - 40 * s], [cx + 22 * s, cy + 40 * s], [cx - 22 * s, cy + 40 * s], [cx - 22 * s, cy - 40 * s]], '#222', 5);
+  for (let i = 1; i <= 2; i++) { const p = []; for (let k = 0; k <= 10; k++) { const a = -0.9 + k / 10 * 1.8; p.push([cx + 26 * s + Math.cos(a) * 14 * i * s, cy - 30 * s + Math.sin(a) * 14 * i * s]); } crayon(x, r, p, '#555', 4); }
+  x.fillStyle = '#3a52a8'; x.font = `900 ${20 * s}px Nunito`; x.textAlign = 'center'; x.fillText('PAPÁ', cx, cy + 66 * s);
+}
+const PW = 480, PH = 640;
+function drawFam(x, w, h, o) {
+  const r = rng(o.seed || 7);
+  x.fillStyle = '#fbf8f0'; x.fillRect(0, 0, w, h);
+  // sun + grass
+  circ(x, r, 70, 70, 34, '#f2b51f', 8); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; crayon(x, r, [[70 + Math.cos(a) * 46, 70 + Math.sin(a) * 46], [70 + Math.cos(a) * 64, 70 + Math.sin(a) * 64]], '#f2b51f', 6); }
+  const gp = []; for (let i = 0; i <= 24; i++) gp.push([i * w / 24, 560 + Math.sin(i * 1.7) * 6]); crayon(x, r, gp, '#4caf50', 10);
+  const pr = o.prog ?? 3;
+  if (pr > 0) person(x, r, 120, 560, 1, 'mom', 'MAMÁ');
+  if (pr > 1) person(x, r, 235, 560, 0.72, 'girl', 'YO');
+  if (pr > 0 && pr > 1) crayon(x, r, [[170, 405], [200, 430]], '#333', 6);
+  if (pr > 2 && o.dad) { const d = o.dad; person(x, r, d.x, d.y, d.s, 'dad', 'PAPÁ'); if (d.hold) crayon(x, r, [[270, 430], [d.x - 50 * d.s, d.y - 150 * d.s]], '#333', 6); }
+  if (o.phone) phoneDraw(x, r, 400, 470, o.phone);
+  x.fillStyle = '#9a8f80'; x.font = '900 20px Nunito'; x.textAlign = 'right'; x.fillText(o.date || '', w - 20, h - 18);
+}
+const VARS = [
+  { dad: { x: 365, y: 560, s: 1.05, hold: true }, date: 'Lucía · semana 1', seed: 3 },
+  { dad: { x: 395, y: 545, s: 0.7 }, date: 'Lucía · semana 2', seed: 4 },
+  { dad: { x: 420, y: 230, s: 0.38 }, date: 'Lucía · semana 3', seed: 5 },
+  { dad: { x: 470, y: 150, s: 0.2 }, date: 'Lucía · semana 4', seed: 6 },
+];
+
+// ================= CLASSROOM =================
+const CL = new THREE.Group(); scene.add(CL);
+const flTex = canvasTex(256, 256, (x, w, h) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = (i + j) % 2 ? '#b9c2b4' : '#a9b3a6'; x.fillRect(i * 64, j * 64, 64, 64); } }); flTex.wrapS = flTex.wrapT = THREE.RepeatWrapping; flTex.repeat.set(5, 5);
+const fl = mesh(new THREE.PlaneGeometry(8, 8), mat(0xffffff, { map: flTex }), CL); fl.rotation.x = -Math.PI / 2;
+const wm = mat(0x9dbdb6);
+mesh(new THREE.PlaneGeometry(8, 3.4), wm, CL, 0, 1.7, -3);
+const lw = mesh(new THREE.PlaneGeometry(8, 3.4), wm, CL, -3.5, 1.7, 0); lw.rotation.y = Math.PI / 2;
+const rw = mesh(new THREE.PlaneGeometry(8, 3.4), wm, CL, 3.5, 1.7, 0); rw.rotation.y = -Math.PI / 2;
+box(CL, 8, 0.9, 0.03, 0x7fa39b, 0, 0.45, -2.98); box(CL, 0.03, 0.9, 8, 0x7fa39b, -3.48, 0.45, 0);
+// chalkboard
+const cbTex = canvasTex(900, 400, (x, w, h) => { x.fillStyle = '#2f4f43'; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(255,255,255,.07)'; for (let i = 0; i < 40; i++) x.fillRect(Math.random() * w, Math.random() * h, 120, 3);
+  x.fillStyle = '#f4f1e6'; x.font = '900 64px Nunito'; x.textAlign = 'center'; x.fillText('Dibuja a tu familia', w / 2, 170); x.font = '900 40px Nunito'; x.fillText('Lunes', w / 2, 260);
+  x.strokeStyle = '#f4f1e6'; x.lineWidth = 5; x.beginPath(); x.moveTo(250, 195); x.lineTo(650, 195); x.stroke(); });
+box(CL, 3.3, 1.45, 0.06, 0x8a6a45, 0, 1.75, -2.97); mesh(new THREE.PlaneGeometry(3.1, 1.3), basic(0xffffff, { map: cbTex }), CL, 0, 1.75, -2.93);
+box(CL, 3.1, 0.05, 0.12, 0x8a6a45, 0, 1.08, -2.9);
+// alphabet strip
+const abc = canvasTex(1024, 64, (x, w, h) => { const c = ['#e8505b', '#f9a03f', '#f6d743', '#5cc8a0', '#4f8fe8', '#a06ce0']; for (let i = 0; i < 16; i++) { x.fillStyle = c[i % 6]; x.fillRect(i * 64 + 4, 4, 56, 56); x.fillStyle = '#fff'; x.font = '900 40px Nunito'; x.textAlign = 'center'; x.fillText('ABCDEFGHIJKLMNOP'[i], i * 64 + 32, 47); } });
+mesh(new THREE.PlaneGeometry(5, 0.31), basic(0xffffff, { map: abc }), CL, 0, 2.85, -2.96);
+// window right wall (rainy)
+const rainTex = canvasTex(256, 300, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#8e9bab'); g.addColorStop(1, '#b8c0c8'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = '#7d8a83'; x.fillRect(0, h * .75, w, h); x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 2; const r = rng(2); for (let i = 0; i < 60; i++) { const a = r() * w, b = r() * h; x.beginPath(); x.moveTo(a, b); x.lineTo(a - 4, b + 18); x.stroke(); } });
+const rwin = mesh(new THREE.PlaneGeometry(2.0, 1.5), basic(0xffffff, { map: rainTex }), CL, 3.48, 1.7, 0.3); rwin.rotation.y = -Math.PI / 2;
+for (const [a, b, z, y] of [[0.08, 1.6, -0.72, 1.7], [0.08, 1.6, 1.32, 1.7], [0.08, 1.6, 0.3, 1.7], [2.1, 0.08, 0.3, 2.48], [2.1, 0.12, 0.3, 0.92]]) box(CL, 0.08, b, a, 0xeeeae0, 3.45, y, z);
+// corkboard left wall with drawings
+const cork = new THREE.Group(); cork.position.set(-3.46, 1.45, -0.7); cork.rotation.y = Math.PI / 2; CL.add(cork);
+const corkTex = canvasTex(256, 128, (x, w, h) => { x.fillStyle = '#c49a64'; x.fillRect(0, 0, w, h); const r = rng(8); for (let i = 0; i < 900; i++) { x.fillStyle = r() > .5 ? '#a77d4c' : '#d6ae78'; x.fillRect(r() * w, r() * h, 2, 2); } });
+box(cork, 2.4, 0.85, 0.03, mat(0xffffff, { map: corkTex }), 0, 0, 0); for (const [w, h, x, y] of [[2.5, 0.06, 0, 0.44], [2.5, 0.06, 0, -0.44], [0.06, 0.9, -1.22, 0], [0.06, 0.9, 1.22, 0]]) box(cork, w, h, 0.05, 0x8a6a45, x, y, 0.01);
+const DRW = [];
+VARS.forEach((v, i) => { const tx = canvasTex(PW, PH, (x, w, h) => drawFam(x, w, h, v)); const g = new THREE.Group(); g.position.set(-0.84 + i * 0.56, 0, 0.025); g.rotation.z = [0.03, -0.04, 0.02, -0.03][i]; cork.add(g);
+  mesh(new THREE.PlaneGeometry(0.45, 0.6), basic(0xffffff, { map: tx }), g, 0, 0, 0.003); sph(g, 0.018, [0xe8505b, 0x4f8fe8, 0xf6d743, 0x5cc8a0][i], 0, 0.27, 0.012); DRW.push({ g, tx, v }); });
+// desks
+function desk(x, z) { const d = new THREE.Group(); d.position.set(x, 0, z); CL.add(d); box(d, 0.8, 0.04, 0.55, 0xd8b37a, 0, 0.52, 0); for (const [a, b] of [[-.36, -.24], [.36, -.24], [-.36, .24], [.36, .24]]) box(d, 0.035, 0.5, 0.035, 0x5a6a7a, a, 0.25, b);
+  const ch = new THREE.Group(); ch.position.set(0, 0, 0.42); d.add(ch); box(ch, 0.38, 0.03, 0.36, 0xd06050, 0, 0.32, 0); box(ch, 0.38, 0.32, 0.03, 0xd06050, 0, 0.55, 0.18); for (const [a, b] of [[-.17, -.16], [.17, -.16], [-.17, .16], [.17, .16]]) box(ch, 0.025, 0.32, 0.025, 0x5a6a7a, a, 0.16, b); return d; }
+const dL = desk(0, 0); desk(-1.3, 0); desk(1.3, 0); desk(-1.3, 1.3); desk(0, 1.3); desk(1.3, 1.3);
+// paper on Lucía's desk
+const paperTex = canvasTex(PW, PH, (x, w, h) => drawFam(x, w, h, { prog: 0 }));
+const paper = mesh(new THREE.PlaneGeometry(0.3, 0.4), basic(0xffffff, { map: paperTex }), dL, 0.02, 0.545, 0.02); paper.rotation.set(-Math.PI / 2, 0, 0.08);
+for (let i = 0; i < 5; i++) { const c = cyl(dL, 0.008, 0.008, 0.09, [0xe8505b, 0x4f8fe8, 0xf6d743, 0x5cc8a0, 0x8a4f2a][i], -0.28 + i * 0.025, 0.55, -0.1); c.rotation.set(Math.PI / 2, 0, 0.2 * i); }
+// kids
+const LU = { kid: true, skin: 0xe2ab83, hairStyle: 'girl', hair: 0x3b2618, top: 0xe8b84a, pants: 0x3c4a78, shoes: 0xd05a6a, cheeks: true, ribbon: 0xd9405a };
+const lucia = makeChar(LU); CL.add(lucia); const LJ = lucia.userData.j;
+const k1 = makeChar({ kid: true, skin: 0xc68a5e, hairStyle: 'short', hair: 0x1f1a17, top: 0x5a9e6e, pants: 0x34405e, cheeks: true }); CL.add(k1);
+const k2 = makeChar({ kid: true, skin: 0xf0c7a4, hairStyle: 'girl', hair: 0xb5652e, top: 0x8a6ccf, pants: 0x34405e, cheeks: true, ribbon: 0x4f8fe8 }); CL.add(k2);
+for (const [c, x, z] of [[k1, -1.3, 0], [k2, 1.3, 1.3]]) { sit(c); c.position.set(x, -0.06, z + 0.36); c.rotation.y = Math.PI; const j = c.userData.j; j.lSh.rotation.set(-1.0, 0, 0.2); j.rSh.rotation.set(-1.0, 0, -0.2); j.lEl.rotation.x = j.rEl.rotation.x = -0.6; j.head.rotation.x = 0.35; }
+// teacher
+const teacher = makeChar({ skin: 0xd9a27c, hairStyle: 'woman', hair: 0x2a1c14, top: 0x6c8ad0, pants: 0x4a3a5a, shoes: 0x3a2a2a, collar: 0xffffff }); CL.add(teacher); const TJ = teacher.userData.j;
+CL.add(new THREE.HemisphereLight(0xe8eef5, 0x6a6458, 1.9));
+const sunL = new THREE.DirectionalLight(0xeef2ff, 1.5); sunL.position.set(5, 5, 1.5); sunL.castShadow = true; sunL.shadow.mapSize.set(1024, 1024); Object.assign(sunL.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); sunL.shadow.bias = -0.002; CL.add(sunL);
+
+// ================= BEDROOM (night) =================
+const BR = new THREE.Group(); BR.position.z = 80; scene.add(BR);
+const bfl = mesh(new THREE.PlaneGeometry(6, 6), mat(0xffffff, { map: woodTex('#9a6a44', '#74502f', 3) }), BR); bfl.rotation.x = -Math.PI / 2;
+const bwm = mat(0xffffff, { map: stripeTex('#5d5f9a', '#55578e', 7) });
+mesh(new THREE.PlaneGeometry(6, 3.4), bwm, BR, 0, 1.7, -2); const bl = mesh(new THREE.PlaneGeometry(6, 3.4), bwm, BR, -2.2, 1.7, 0); bl.rotation.y = Math.PI / 2;
+const nightTex = canvasTex(256, 300, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#161a44'); g.addColorStop(1, '#353777'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = '#fff6d0'; x.beginPath(); x.arc(70, 60, 24, 0, 7); x.fill(); const r = rng(11); x.fillStyle = '#dfe6ff'; for (let i = 0; i < 40; i++) x.fillRect(r() * w, r() * h * .6, 2, 2);
+  for (let i = 0; i < 7; i++) { const bw = 25 + r() * 30, bh = 30 + r() * 80, bx = i * 40 - 10; x.fillStyle = '#20214a'; x.fillRect(bx, h - bh, bw, bh); x.fillStyle = '#ffd97a'; for (let k = 0; k < 4; k++) if (r() > .55) x.fillRect(bx + 5 + (k % 2) * 12, h - bh + 8 + Math.floor(k / 2) * 16, 5, 7); } });
+mesh(new THREE.PlaneGeometry(1.2, 1.3), basic(0xffffff, { map: nightTex }), BR, 0.3, 1.6, -1.99);
+for (const [w, h, x, y] of [[1.35, 0.08, 0.3, 2.28], [1.4, 0.12, 0.3, 0.93], [0.08, 1.4, -0.33, 1.6], [0.08, 1.4, 0.93, 1.6], [0.05, 1.3, 0.3, 1.6]]) box(BR, w, h, 0.08, 0xe9e3d6, x, y, -1.96);
+for (const s of [-1, 1]) box(BR, 0.24, 1.6, 0.05, 0x4fa59a, 0.3 + s * 0.78, 1.5, -1.9);
+const blTex = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#3f8f86'; x.fillRect(0, 0, w, h); x.fillStyle = '#f6d743'; const r = rng(5); for (let i = 0; i < 14; i++) { const cx = r() * w, cy = r() * h; x.beginPath(); for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2, rr = k % 2 ? 5 : 12; x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } x.fill(); } });
+const bed = new THREE.Group(); bed.position.set(-1.4, 0, -0.6); BR.add(bed);
+box(bed, 1.0, 0.35, 1.9, 0x7a5638, 0, 0.18, 0); box(bed, 1.02, 0.15, 1.6, mat(0xffffff, { map: blTex }), 0, 0.42, 0.15); box(bed, 0.7, 0.14, 0.32, 0xf2efe6, 0, 0.42, -0.72); box(bed, 1.0, 0.7, 0.08, 0x7a5638, 0, 0.35, -0.95);
+const teddy = new THREE.Group(); teddy.position.set(-0.15, 0.55, -0.55); bed.add(teddy); sph(teddy, 0.1, 0xb07a4a, 0, 0, 0); sph(teddy, 0.075, 0xb07a4a, 0, 0.14, 0); sph(teddy, 0.03, 0xb07a4a, -0.06, 0.2, 0); sph(teddy, 0.03, 0xb07a4a, 0.06, 0.2, 0);
+const lucia2 = makeChar(LU); BR.add(lucia2); const L2 = lucia2.userData.j;
+lucia2.position.set(0.3, 0, -1.35); lucia2.rotation.y = Math.PI;
+const phoneM = box(L2.lHand, 0.04, 0.09, 0.015, 0x22222a, 0, -0.02, 0.03);
+BR.add(new THREE.HemisphereLight(0x6a70b8, 0x24203a, 1.3));
+const mn = new THREE.DirectionalLight(0xaab8ff, 1.8); mn.position.set(0.6, 3, -6); mn.target.position.set(0, 0, 0); BR.add(mn, mn.target); mn.castShadow = true; mn.shadow.mapSize.set(1024, 1024); Object.assign(mn.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 });
+const scr = new THREE.PointLight(0x9fd0ff, 0.6, 1.2, 2); L2.lHand.add(scr);
+
+// ================= SHOTS =================
+let paperState = '';
+function setPaper(o, key) { if (key !== paperState) { paperTex.redraw((x, w, h) => drawFam(x, w, h, o)); paperState = key; } }
+function poseLuciaDesk(t, drawing) {
+  sit(lucia); lucia.position.set(0, -0.06, 0.38); lucia.rotation.y = Math.PI; // faces -z (board)
+  LJ.lSh.rotation.set(-1.15, 0, 0.25); LJ.lEl.rotation.set(-0.5, 0, 0);
+  LJ.rSh.rotation.set(-1.1, 0, -0.3); LJ.rEl.rotation.set(-0.7 + (drawing ? Math.sin(t * 9) * 0.12 : 0), 0, 0);
+  LJ.head.rotation.set(0.45, 0, drawing ? Math.sin(t * 1.3) * 0.08 : 0); LJ.neck.rotation.set(0, 0, 0);
+  sadBrows(lucia, 0.15); smile(lucia, false);
+}
+function teacherBoard(t) { stand(teacher); teacher.position.set(-0.9, 0, -2.3); teacher.rotation.y = 0.25; TJ.rSh.rotation.set(-0.3, 0, 2.3 + Math.sin(t * 1.5) * 0.05); TJ.rEl.rotation.set(-0.3, 0, 0); TJ.lSh.rotation.set(0, 0, -0.15); TJ.lEl.rotation.set(-0.4, 0, 0); TJ.head.rotation.set(0, 0.3, 0); TJ.neck.rotation.set(0, 0, 0); smile(teacher, true); }
+function teacherCrouch() { teacher.position.set(-0.62, -0.28, -0.25); teacher.rotation.y = Math.PI / 2 + 0.25; TJ.lHip.rotation.x = -1.9; TJ.lKnee.rotation.x = 2.3; TJ.rHip.rotation.x = -0.4; TJ.rKnee.rotation.x = 1.9;
+  TJ.lSh.rotation.set(-0.6, 0, 0.2); TJ.lEl.rotation.set(-0.8, 0, 0); TJ.rSh.rotation.set(-0.9, 0, -0.1); TJ.rEl.rotation.set(-0.3, 0, 0); TJ.head.rotation.set(0.15, 0, 0.15); smile(teacher, false); sadBrows(teacher, 0.3); }
+const headW = (c) => c.userData.j.head.getWorldPosition(v3(0, 0, 0));
+const tear = sph(null, 0.018, basic(0x9fd8ff), 0, 0, 0);
+
+window.renderAt = (t) => {
+  const { scene: sc, lt, dur } = tl.at(t);
+  const p = lt / dur;
+  camera.up.set(0, 1, 0); lucia.visible = true;
+  CL.visible = sc !== 'ventana'; BR.visible = sc === 'ventana';
+  skyMat.uniforms.top.value.setRGB(...(sc === 'ventana' ? [0.05, 0.06, 0.2] : [0.55, 0.6, 0.68]));
+  poseLuciaDesk(t, sc === 'aula' || sc === 'pupitre'); teacherBoard(t);
+  for (const c of [lucia, k1, k2, teacher, lucia2]) { blink(c, t, 3.3, c.id * 0.7); breathe(c, t); }
+  if (tear.parent) tear.parent.remove(tear);
+  // paper content
+  if (sc === 'hoja') { const pr = t < WD('dibujó').s ? 0 : t < WD('solo').s ? 1 : 2; const ph = t > WD('teléfono').s - 0.1; setPaper({ prog: pr, phone: ph ? 1.1 : 0, seed: 21, dad: null }, 'h' + pr + ph); }
+  else { const pr = t < WD('mamá').s ? 0 : t < WD('ella').s ? 1 : t < WD('papá', 0).s ? 2 : 3; setPaper({ prog: pr, dad: VARS[0].dad, seed: 3 }, 'p' + pr); }
+  if (sc === 'aula') {
+    const q = ease(p); look(camera, v3(1.9 - 0.4 * q, 1.75 - 0.1 * q, 3.4 - 0.9 * q), v3(-0.25, 1.2, -2.4), 52);
+  } else if (sc === 'pupitre') {
+    const split = WD('mamá').s - 0.35 - tl.lines[1].s;
+    if (lt < split) { const q = ease(lt / split); const hp = headW(lucia); look(camera, v3(0.55 - 0.15 * q, 1.12, -0.95 + 0.1 * q), hp.clone().add(v3(0, -0.12, 0)), 44); }
+    else { const q = ease((lt - split) / (dur - split)); const pp = paper.getWorldPosition(v3(0, 0, 0)); lucia.visible = false; camera.up.set(0, 0, -1); look(camera, pp.clone().add(v3(0.0, 0.82 - 0.1 * q, 0)), pp, 46); }
+  } else if (sc === 'pared') {
+    // focus drawing index by time
+    const keys = [[0, 0], [WD('papá', 1).s - 0.3, 1], [WD('luego', 0).s, 2], [WD('luego', 1).s, 3]];
+    let fi = 0, fq = 0; for (let k = 1; k < keys.length; k++) if (t > keys[k][0]) { fi = k; fq = clamp((t - keys[k][0]) / 0.9); }
+    const from = fi ? keys[fi - 1][1] : 0, to = keys[fi][1]; const pos = lerp(from, to, easeIO(fq));
+    const zc = -0.7 - (-0.84 + pos * 0.56);
+    const push = fi === 3 ? ramp(t, WD('luego', 1).s + 0.8, WD('hoja').e + 0.6) : 0;
+    const off = fi === 3 ? push * 0.13 : 0;
+    look(camera, v3(-3.46 + 1.0 - 0.55 * push, 1.47 + off * 1.2, zc - off * 1.4), v3(-3.46, 1.45 + off * 1.3, zc - off * 1.45), 40);
+  } else if (sc === 'maestra') {
+    teacherCrouch(); LJ.head.rotation.set(0.55, 0, 0); LJ.rEl.rotation.x = -0.7; sadBrows(lucia, 0.3); TJ.neck.rotation.y = -0.2;
+    const q = ease(p); look(camera, v3(0.95 - 0.15 * q, 1.0, -1.25 + 0.1 * q), v3(-0.3, 0.75, 0.15), 46);
+  } else if (sc === 'lucia') {
+    teacherCrouch(); LJ.head.rotation.set(0.42, 0, 0.06); sadBrows(lucia, 0.4); eyesClosed(lucia, 0.55);
+    const tt = WD('dijo').s; if (t > tt) { const hp = LJ.eyes[1]; hp.add(tear); tear.position.set(0, -0.05 - 0.12 * ramp(t, tt, tt + 1.6), 0.02); }
+    const q = ease(p); const hp = headW(lucia); look(camera, hp.clone().add(v3(0.15 - 0.05 * q, -0.25, -1.15 + 0.2 * q)), hp.clone().add(v3(0, -0.04, 0)), 40);
+  } else if (sc === 'ventana') {
+    stand(lucia2); L2.lSh.rotation.set(-0.9, 0, -0.45); L2.lEl.rotation.set(-2.0, 0, 0); L2.rSh.rotation.set(0, 0, 0.1); L2.rEl.rotation.set(-0.3, 0, 0);
+    L2.head.rotation.set(0.22, 0, 0.18); sadBrows(lucia2, 0.4); eyesClosed(lucia2, 0.6);
+    const q = ease(p); look(camera, v3(1.4 - 0.4 * q, 1.25 - 0.05 * q, 80 + 0.9 - 0.6 * q), v3(0.3, 1.1, 80 - 1.4), 46);
+  } else if (sc === 'hoja') {
+    const pp = paper.getWorldPosition(v3(0, 0, 0)); const zq = ramp(t, WD('esquina', 1).s - 0.2, WD('teléfono').e + 0.5);
+    // paper rotated: corner (bottom-right of drawing) in world
+    const corner = paper.localToWorld(v3(0.1, -0.08, 0));
+    const tgt = pp.clone().lerp(corner, zq);
+    lucia.visible = false; camera.up.set(0, 0, -1); look(camera, tgt.clone().add(v3(0, 0.58 - 0.33 * zq - 0.04 * ease(p), 0)), tgt, 46);
+  }
+  post.uniforms.fade.value = Math.min(1, t / 0.5, (tl.total - t) / 1.4);
+  render();
+};
+await document.fonts.load('900 30px Nunito');
+cbTex.redraw((x, w, h) => { x.fillStyle = '#2f4f43'; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(255,255,255,.07)'; const r = rng(4); for (let i = 0; i < 40; i++) x.fillRect(r() * w, r() * h, 120, 3); x.fillStyle = '#f4f1e6'; x.font = '900 64px Nunito'; x.textAlign = 'center'; x.fillText('Dibuja a tu familia', w / 2, 170); x.font = '900 40px Nunito'; x.fillText('Lunes', w / 2, 260); x.strokeStyle = '#f4f1e6'; x.lineWidth = 5; x.beginPath(); x.moveTo(170, 195); x.lineTo(730, 195); x.stroke(); });
+DRW.forEach(d => d.tx.redraw((x, w, h) => drawFam(x, w, h, d.v)));
+abc.redraw((x, w, h) => { const c = ['#e8505b', '#f9a03f', '#f6d743', '#5cc8a0', '#4f8fe8', '#a06ce0']; for (let i = 0; i < 16; i++) { x.fillStyle = c[i % 6]; x.fillRect(i * 64 + 4, 4, 56, 56); x.fillStyle = '#fff'; x.font = '900 40px Nunito'; x.textAlign = 'center'; x.fillText('ABCDEFGHIJKLMNOP'[i], i * 64 + 32, 47); } });
+window.__ready = true;
+</script>
+</body></html>

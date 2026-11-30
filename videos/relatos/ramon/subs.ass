@@ -1,0 +1,65 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: W,Nunito Black,120,&H00FFFFFF,&H00FFFFFF,&H00201A1A,&H90000000,0,0,0,0,100,100,0,0,1,8,4,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.68,0:00:01.07,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Todos
+Dialogue: 0,0:00:01.07,0:00:02.33,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}los domingos,
+Dialogue: 0,0:00:02.33,0:00:02.71,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}a las
+Dialogue: 0,0:00:02.71,0:00:03.42,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}ocho,
+Dialogue: 0,0:00:03.42,0:00:04.03,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}don Ramón
+Dialogue: 0,0:00:04.03,0:00:04.70,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}se sentaba
+Dialogue: 0,0:00:04.70,0:00:05.06,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}junto
+Dialogue: 0,0:00:05.06,0:00:06.08,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}al teléfono.
+Dialogue: 0,0:00:06.80,0:00:07.46,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Se ponía
+Dialogue: 0,0:00:07.46,0:00:08.12,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}su mejor
+Dialogue: 0,0:00:08.12,0:00:08.91,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}camisa.
+Dialogue: 0,0:00:09.63,0:00:10.23,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Su hijo
+Dialogue: 0,0:00:10.23,0:00:10.65,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}vivía
+Dialogue: 0,0:00:10.65,0:00:11.49,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}lejos,
+Dialogue: 0,0:00:11.49,0:00:11.79,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}pero
+Dialogue: 0,0:00:11.79,0:00:12.23,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}siempre
+Dialogue: 0,0:00:12.23,0:00:12.67,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}llamaba
+Dialogue: 0,0:00:12.67,0:00:13.07,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}a las
+Dialogue: 0,0:00:13.07,0:00:13.66,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}ocho.
+Dialogue: 0,0:00:14.38,0:00:15.53,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Esa noche,
+Dialogue: 0,0:00:15.53,0:00:16.18,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}el teléfono
+Dialogue: 0,0:00:16.18,0:00:16.94,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}no sonó.
+Dialogue: 0,0:00:17.66,0:00:18.04,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Ni a
+Dialogue: 0,0:00:18.04,0:00:18.94,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}las ocho.
+Dialogue: 0,0:00:19.31,0:00:19.69,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Ni a
+Dialogue: 0,0:00:19.69,0:00:20.66,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}las nueve.
+Dialogue: 0,0:00:21.38,0:00:21.77,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}A las
+Dialogue: 0,0:00:21.77,0:00:22.47,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}diez,
+Dialogue: 0,0:00:22.47,0:00:22.91,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}dobló
+Dialogue: 0,0:00:22.91,0:00:23.67,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}la camisa
+Dialogue: 0,0:00:23.67,0:00:24.55,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}con cuidado
+Dialogue: 0,0:00:24.55,0:00:25.68,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}y dijo:
+Dialogue: 0,0:00:25.68,0:00:26.10,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}seguro
+Dialogue: 0,0:00:26.10,0:00:26.42,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}está
+Dialogue: 0,0:00:26.42,0:00:27.20,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}ocupado.
+Dialogue: 0,0:00:27.91,0:00:28.39,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Lo que
+Dialogue: 0,0:00:28.39,0:00:28.75,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}nadie
+Dialogue: 0,0:00:28.75,0:00:29.43,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}se atrevía
+Dialogue: 0,0:00:29.43,0:00:30.36,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}a decirle...
+Dialogue: 0,0:00:30.91,0:00:31.34,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}es que
+Dialogue: 0,0:00:31.34,0:00:31.81,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}su hijo
+Dialogue: 0,0:00:31.81,0:00:32.10,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}dejó
+Dialogue: 0,0:00:32.10,0:00:32.67,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}de llamar
+Dialogue: 0,0:00:32.67,0:00:32.95,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}hace
+Dialogue: 0,0:00:32.95,0:00:33.24,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}tres
+Dialogue: 0,0:00:33.24,0:00:33.83,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}años.
+Dialogue: 0,0:00:34.55,0:00:35.10,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Y cada
+Dialogue: 0,0:00:35.10,0:00:36.09,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}domingo,
+Dialogue: 0,0:00:36.09,0:00:36.63,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}don Ramón
+Dialogue: 0,0:00:36.63,0:00:37.17,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}lo espera
+Dialogue: 0,0:00:37.17,0:00:37.44,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}como
+Dialogue: 0,0:00:37.44,0:00:37.94,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}si fuera
+Dialogue: 0,0:00:37.94,0:00:38.82,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}el primero.
