@@ -6,7 +6,7 @@
 <script type="module">
 import { THREE, init, mat, basic, box, cyl, sph, cap, mesh, canvasTex, makeChar, sit, stand, blink, eyesClosed, sadBrows, smile, breathe, glow, stars, loadTimeline, woodTex, stripeTex, look, v3, lerpV, ease, easeIO, ramp, clamp, lerp, rng } from './toon.js';
 
-const tl = await loadTimeline('./ramon/timeline.json');
+const tl = await loadTimeline('./' + (new URLSearchParams(location.search).get('tl') || 'ramon') + '/timeline.json');
 const { scene, camera, render, post } = init({ sky: [[0.05, 0.06, 0.2], [0.2, 0.2, 0.45]] });
 
 // ================= INTERIOR =================

@@ -6,7 +6,7 @@
 <script type="module">
 import { THREE, init, mat, basic, box, cyl, sph, cap, mesh, canvasTex, makeChar, sit, stand, blink, eyesClosed, sadBrows, smile, breathe, glow, stars, loadTimeline, woodTex, stripeTex, look, v3, ease, easeIO, ramp, clamp, lerp, rng } from './toon.js';
 
-const tl = await loadTimeline('./lucia/timeline.json');
+const tl = await loadTimeline('./' + (new URLSearchParams(location.search).get('tl') || 'lucia') + '/timeline.json');
 const { scene, camera, render, post, skyMat } = init({ sky: [[0.55, 0.6, 0.68], [0.75, 0.78, 0.82]] });
 const WD = (txt, n = 0) => tl.words.filter(w => w.w.toLowerCase().replace(/[^a-záéíóúñ]/g, '').startsWith(txt))[n];
 

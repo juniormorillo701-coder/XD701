@@ -1,0 +1,64 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: W,Nunito Black,120,&H00FFFFFF,&H00FFFFFF,&H00201A1A,&H90000000,0,0,0,0,100,100,0,0,1,8,4,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.60,0:00:00.82,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Cada
+Dialogue: 0,0:00:00.82,0:00:01.46,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}lunes,
+Dialogue: 0,0:00:01.46,0:00:02.04,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}la maestra
+Dialogue: 0,0:00:02.04,0:00:02.96,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}pedía:
+Dialogue: 0,0:00:02.96,0:00:03.56,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}dibujen
+Dialogue: 0,0:00:03.56,0:00:03.84,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}a su
+Dialogue: 0,0:00:03.84,0:00:04.62,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}familia.
+Dialogue: 0,0:00:06.17,0:00:06.59,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Lucía
+Dialogue: 0,0:00:06.59,0:00:07.09,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}dibujaba
+Dialogue: 0,0:00:07.09,0:00:07.81,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}a tres.
+Dialogue: 0,0:00:07.81,0:00:08.33,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Mamá,
+Dialogue: 0,0:00:08.33,0:00:08.85,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}ella...
+Dialogue: 0,0:00:08.85,0:00:09.61,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}y papá.
+Dialogue: 0,0:00:11.03,0:00:11.21,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Pero
+Dialogue: 0,0:00:11.21,0:00:11.47,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}cada
+Dialogue: 0,0:00:11.47,0:00:12.33,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}semana,
+Dialogue: 0,0:00:12.33,0:00:12.69,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}papá
+Dialogue: 0,0:00:12.69,0:00:13.09,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}salía
+Dialogue: 0,0:00:13.09,0:00:14.19,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}más pequeño.
+Dialogue: 0,0:00:15.85,0:00:16.29,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Primero
+Dialogue: 0,0:00:16.29,0:00:16.51,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}a su
+Dialogue: 0,0:00:16.51,0:00:17.13,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}lado.
+Dialogue: 0,0:00:17.13,0:00:17.29,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Luego
+Dialogue: 0,0:00:17.29,0:00:17.69,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}en una
+Dialogue: 0,0:00:17.69,0:00:18.75,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}esquina.
+Dialogue: 0,0:00:18.75,0:00:19.53,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Luego,
+Dialogue: 0,0:00:19.53,0:00:19.73,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}casi
+Dialogue: 0,0:00:19.73,0:00:20.11,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}fuera
+Dialogue: 0,0:00:20.11,0:00:20.41,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}de la
+Dialogue: 0,0:00:20.41,0:00:21.08,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}hoja.
+Dialogue: 0,0:00:22.50,0:00:23.34,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}La maestra
+Dialogue: 0,0:00:23.34,0:00:24.28,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}le preguntó
+Dialogue: 0,0:00:24.28,0:00:25.09,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}por qué.
+Dialogue: 0,0:00:26.54,0:00:26.93,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Papá
+Dialogue: 0,0:00:26.93,0:00:27.21,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}se fue
+Dialogue: 0,0:00:27.21,0:00:27.93,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}a trabajar
+Dialogue: 0,0:00:27.93,0:00:28.20,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}a otro
+Dialogue: 0,0:00:28.20,0:00:29.11,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}país,
+Dialogue: 0,0:00:29.11,0:00:29.34,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}dijo
+Dialogue: 0,0:00:29.34,0:00:30.23,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Lucía.
+Dialogue: 0,0:00:31.70,0:00:32.06,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Y cada
+Dialogue: 0,0:00:32.06,0:00:32.48,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}vez que
+Dialogue: 0,0:00:32.48,0:00:33.18,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}llama,
+Dialogue: 0,0:00:33.18,0:00:33.72,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}se oye
+Dialogue: 0,0:00:33.72,0:00:34.79,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}más lejos.
+Dialogue: 0,0:00:36.26,0:00:36.86,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Ese día,
+Dialogue: 0,0:00:36.86,0:00:37.40,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}dibujó
+Dialogue: 0,0:00:37.40,0:00:37.64,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}solo
+Dialogue: 0,0:00:37.64,0:00:38.40,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}a dos.
+Dialogue: 0,0:00:38.40,0:00:38.52,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}Y en
+Dialogue: 0,0:00:38.52,0:00:39.44,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}la esquina...
+Dialogue: 0,0:00:39.44,0:00:40.49,W,,0,0,0,,{\pos(540,1180)\fscx85\fscy85\t(0,100,\fscx100\fscy100)}un teléfono.

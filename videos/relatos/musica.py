@@ -1,5 +1,5 @@
 import numpy as np, wave, json, sys
-name=sys.argv[1]; SR=44100; total=json.load(open(f'{name}/timeline.json'))['total']+0.5
+D=sys.argv[2] if len(sys.argv)>2 else sys.argv[1]; name=sys.argv[1]; SR=44100; total=json.load(open(f'{D}/timeline.json'))['total']+0.5
 n=int(SR*total); out=np.zeros(n+SR*6)
 def f(m): return 440*2**((m-69)/12)
 def piano(m, dur, vel):
@@ -25,4 +25,4 @@ dry=out.copy()
 for d,a in [(0.031,.4),(0.047,.35),(0.071,.3),(0.113,.25),(0.17,.2),(0.26,.15),(0.39,.1),(0.6,.07),(0.9,.04)]:
     k=int(d*SR); out[k:]+=a*dry[:n-k]
 out*=np.minimum(1,tt/1.5)*np.minimum(1,(total-tt)/2.5); out/=np.abs(out).max(); out*=0.6
-w=wave.open(f'{name}/musica.wav','w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype(np.int16).tobytes()); w.close(); print('ok',name)
+w=wave.open(f'{D}/musica.wav','w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype(np.int16).tobytes()); w.close(); print('ok',name)
